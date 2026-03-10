@@ -1,0 +1,275 @@
+/* --- 1. Global Reset & Base Styles --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.footer {
+  width: 100%;
+  height: auto; 
+  /* Background with Overlay */
+  background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+              url("./images/jarmoluk-store-906722_1920.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  /* Padding creates the frame to show the background image */
+  padding: 80px 50px; 
+}
+
+/* --- 2. Newsletter Section (100% Width & White Text) --- */
+.footCont1 {
+  width: 100%;
+  margin-bottom: 80px;
+  text-align: center;
+}
+
+.footCont1 h1 {
+  color: #ffffff;
+  font-size: clamp(30px, 5vw, 60px);
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.footCont1 p {
+  color: #ffffff;
+  font-size: 18px;
+  opacity: 0.9;
+}
+
+/* --- 3. Newsletter Email Form & Button Fix --- */
+.footerEmail form {
+  display: flex;
+  justify-content: center;
+  margin: 30px auto 0 auto;
+  width: 100%;
+  max-width: 600px;
+}
+
+.footerEmail input {
+  flex: 2;
+  padding: 14px 20px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid white;
+  border-radius: 8px 0 0 8px;
+  color: white;
+  outline: none;
+  min-width: 0; /* Prevents flex items from overflowing */
+}
+
+.footerEmail input::placeholder {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.footerEmail button {
+  flex: 0 0 auto; /* Button size is determined by text content */
+  padding: 14px 30px; /* Ample padding so 'Subscribe' isn't cut off */
+  background-color: white;
+  color: #000;
+  border: 2px solid white;
+  border-radius: 0 8px 8px 0;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap; /* Forces text to stay on one line */
+  font-size: 15px;
+  transition: 0.3s ease;
+}
+
+.footerEmail button:hover {
+  background-color: transparent;
+  color: white;
+}
+
+/* --- 4. White Info Box (Desktop Layout) --- */
+.footCont2 {
+  width: 95%;
+  max-width: 1200px;
+  background-color: white;
+  border-radius: 20px;
+  margin: 0 auto;
+  padding: 50px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.glamours-gallery {
+  display: flex;
+  flex-direction: row;
+  gap: 60px;
+}
+
+/* Left Section: Description */
+.glamoursleft {
+  width: 45%;
+}
+
+.glamoursleft-top h1 {
+  font-size: 32px;
+  margin-bottom: 20px;
+  text-decoration: underline;
+  font-family: 'Franklin Gothic Medium', sans-serif;
+  word-wrap: break-word;
+}
+
+.glamoursleft-top p {
+  line-height: 1.7;
+  color: #444;
+  margin-bottom: 30px;
+}
+
+/* CENTERED CONTACT INFO */
+.glamoursleft-below {
+  width: 100%;
+  text-align: center; /* Centers the text lines */
+  border-top: 1px solid #eee;
+  padding-top: 20px;
+}
+
+.glamoursleft-below p {
+  margin-bottom: 10px;
+  font-weight: 500;
+  color: #333;
+}
+
+.glamoursleft-below p span {
+  display: inline-block;
+  margin-left: 8px;
+  color: #666;
+  font-weight: 400;
+}
+
+/* Right Section: Link Columns */
+.glamoursright {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  width: 55%;
+}
+
+.glamoursright-col {
+  flex: 1;
+}
+
+.glamoursright-col h2 {
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 25px;
+  color: #000;
+}
+
+.glamoursright-col ul {
+  list-style: none;
+}
+
+.glamoursright-col ul li {
+  margin-bottom: 15px;
+  color: #555;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.glamoursright-col ul li:hover {
+  color: #000;
+  text-decoration: underline;
+}
+
+.drop-icon {
+  display: none; /* Hidden on desktop */
+}
+
+/* --- 5. RESPONSIVE WORK (TABLET & MOBILE) --- */
+
+@media (max-width: 1024px) {
+  .footer {
+    padding: 40px 20px;
+  }
+
+  .glamours-gallery {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  /* REORDERING: Links move to top, Description to bottom */
+  .glamoursright {
+    order: 1;
+    width: 100%;
+    flex-direction: column;
+  }
+
+  /* LEFT-ALIGNED DROPDOWNS */
+  .glamoursright-col {
+    width: 100%;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+  }
+
+  .glamoursright-col h2 {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 20px 0;
+    margin: 0;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .drop-icon {
+    display: block;
+    position: absolute;
+    right: 5px;
+    font-size: 14px;
+    transition: transform 0.3s ease;
+  }
+
+  .drop-icon.flip {
+    transform: rotate(180deg);
+  }
+
+  .glamoursright-col ul {
+    display: none; /* Hidden until toggled */
+    padding-bottom: 20px;
+    text-align: left;
+  }
+
+  .glamoursright-col ul.open {
+    display: block;
+  }
+
+  .glamoursleft {
+    order: 2;
+    width: 100%;
+    padding-top: 20px;
+  }
+
+  /* CENTERED CONTACT INFO ON MOBILE */
+  .glamoursleft-top {
+    text-align: center;
+  }
+
+  .glamoursleft-below {
+    text-align: center;
+  }
+
+  .glamoursleft-below p span {
+    display: block; /* Stacks the info under the label on small screens */
+    margin-left: 0;
+    margin-top: 5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .footCont1 h1 {
+    font-size: 26px;
+  }
+
+  .footerEmail form {
+    flex-direction: row; /* Keep them side-by-side unless very narrow */
+  }
+
+  .footerEmail button {
+    padding: 12px 15px;
+    font-size: 13px;
+  }
+}

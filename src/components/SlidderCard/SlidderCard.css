@@ -1,0 +1,53 @@
+body {
+  background-color: #14161b;
+}
+.slide-container {
+  width: 75%;
+  margin: auto;
+}
+.innerSlide-cont {
+  margin-top: 80px;
+}
+.card-container {
+  background: white;
+  height: 450px;
+  color: black;
+  border-radius: 12px;
+}
+.innerCard-cont {
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  background: #6366f1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.card-img {
+  width: 176px;
+  height: 176px;
+  border-radius: 9999px;
+}
+.innerCard-contP {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+}
+.innerCard-contP1 {
+  font-size: 20px;
+  line-height: 28px;
+  font-family:
+    "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+    "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+}
+.innerCard-contBtn {
+  background: #6366f1;
+  color: white;
+  font-size: 18px;
+  line-height: 28px;
+  padding: 4px 24px;
+  border-radius: 12px;
+  border: none;
+}

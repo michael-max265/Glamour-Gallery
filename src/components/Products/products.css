@@ -1,0 +1,215 @@
+/* --- 1. The Container Fix --- */
+
+.products {
+  width: 100%;
+  /* CRITICAL: Changed from height: 700px to auto */
+  height: auto;
+  min-height: 700px; /* Keeps the desktop look while allowing growth */
+  background-color: rgba(228, 232, 232, 0.453);
+  padding-bottom: 60px; /* Adds space so the next section doesn't touch the cards */
+  overflow: hidden; /* Clears any internal floats */
+}
+.productsTxt {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  padding: 30px 50px;
+  width: 100%;
+}
+.productsTxt h1 {
+  margin-left: 15px;
+  width: 80%;
+  color: black;
+  font-weight: 550;
+}
+
+.directArrows {
+  width: 15%;
+  display: flex;
+  justify-content: space-between;
+}
+.productsVw {
+  display: flex;
+  align-items: center;
+  margin-top: -5px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* --- 2. The Responsive Grid --- */
+.cards {
+  display: grid;
+  /* Desktop: 4 columns */
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  width: 100%;
+  padding: 0 30px;
+}
+
+/* --- 3. Tablet View --- */
+@media (max-width: 1024px) {
+  .cards {
+    /* 2 Columns / 2 Rows - This pushes content down naturally */
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+/* --- 4. Mobile View --- */
+@media (max-width: 768px) {
+  .cards {
+    /* 1 Column / 4 Rows - This makes the container very tall */
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 0 20px;
+  }
+
+  .products {
+    padding-bottom: 40px; /* Extra breathing room at the bottom */
+  }
+  .directArrows {
+    width: 100%;
+    display: flex;
+    justify-content: space-evenly;
+  }
+  .productsVw {
+    display: flex;
+    align-items: center;
+    margin-top: -5px;
+    background-color: black;
+    padding: 10px;
+    color: white;
+    border-radius: 10px;
+    border: 1px solid black;
+    text-decoration: none;
+  }
+  .productsCards {
+    width: 100%;
+    height: 430px;
+    margin-right: 25px;
+    background-color: rgba(255, 255, 255, 0.778);
+    padding: 19px;
+    border-radius: 30px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.3s ease;
+    overflow: hidden;
+  }
+}
+.productsCards {
+  width: 100%;
+  height: 430px;
+  margin-right: 25px;
+  background-color: rgba(255, 255, 255, 0.778);
+  padding: 19px;
+  border-radius: 30px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.3s ease;
+  overflow: hidden;
+}
+.productsCards:hover {
+  height: 520px;
+  box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.relative {
+  margin-bottom: 10px;
+  width: 100%;
+  position: relative;
+}
+.sale-badge {
+  position: absolute;
+  right: 25px;
+  background-color: #fd231b;
+  color: white;
+  padding: 9px 9px;
+  font-weight: bold;
+  font-size: 13px;
+  height: 50px;
+  border-radius: 4px 4px 0 0;
+  z-index: 10;
+}
+.sale-badge::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+  border-width: 5px 22px;
+  border-style: solid;
+  border-color: #fd231b #fd231b transparent #fd231b;
+  padding-right: 1px;
+}
+.relativeH3 {
+  font-size: 18px;
+  font-weight: 500;
+}
+.price {
+  display: flex;
+}
+.price h4 {
+  font-size: 25px;
+  font-weight: bold;
+  margin-right: 5px;
+}
+.price span {
+  margin-top: 10px;
+  font-size: 12px;
+  text-decoration: line-through;
+}
+.relativeP {
+  font-size: 13px;
+  font-weight: bold;
+}
+.btn {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.5s ease;
+  z-index: 5;
+}
+.productsCards:hover .btn {
+  opacity: 1;
+  visibility: visible;
+  bottom: 30px;
+}
+.relativeBtn {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  justify-content: center;
+  margin: 0 auto;
+  background-color: black;
+  color: white;
+  border-radius: 12px;
+  border: none;
+  margin-top: 80px;
+  margin-bottom: -15px;
+}
+.img-container {
+  position: relative;
+  width: 100%;
+  max-width: 250px;
+  aspect-ratio: 1 / 1;
+  height: 300px;
+  overflow: hidden;
+  border-radius: 15px;
+  margin: 0 auto;
+}
+.zoom-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease-in-out;
+}
+.img-container:hover .zoom-img {
+  transform: scale(1.1);
+}

@@ -1,0 +1,66 @@
+.shipContainer {
+  width: 100%;
+  /* Changed height to auto so it grows when items stack */
+  height: auto; 
+  min-height: 200px; 
+  background-color: rgba(212, 215, 215, 0.149);
+  padding: 40px 0; /* Added vertical padding for better spacing */
+}
+
+.shipping {
+  display: flex;
+  flex-direction: row; /* Default Desktop: Single Row */
+  flex-wrap: wrap;    /* Allows wrapping on tablet/mobile */
+  gap: 20px;
+  padding: 0 50px;
+  width: 100%;
+  justify-content: center;
+}
+
+.genShip {
+  display: flex;
+  flex-direction: row;
+  background-color: white;
+  padding: 13px 16px;
+  border-radius: 20px;
+  align-items: center;
+  gap: 10px;
+  /* Desktop: 4 columns (approx 25% each minus gap) */
+  width: calc(25% - 20px); 
+  min-width: 250px; /* Prevents cards from getting too squashed */
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.genShip p {
+  margin: 0; /* Cleaned up margins for better centering */
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+/* --- RESPONSIVE BREAKPOINTS --- */
+
+/* Tablet View: Two Columns */
+@media (max-width: 1024px) {
+  .genShip {
+    width: calc(50% - 20px); /* 2 columns */
+  }
+}
+
+/* Mobile View: One Column */
+@media (max-width: 768px) {
+  .shipping {
+    padding: 0 20px; /* Less side padding on small screens */
+    flex-direction: column; /* Stack vertically */
+    align-items: center;
+  }
+
+  .genShip {
+    width: 100%; /* Full width cards */
+    max-width: 400px;
+    justify-content: center; /* Center content inside card */
+  }
+  
+  .genShip p {
+    text-align: left; /* Keeps text readable next to icon */
+  }
+}

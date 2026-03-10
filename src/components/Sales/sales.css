@@ -1,0 +1,144 @@
+/* --- 1. The Container --- */
+.sales {
+  width: 100%;
+  height: auto; 
+  background-color: rgba(228, 232, 232, 0.453);
+  display: flex;
+  flex-direction: row; /* Desktop & Tablet: Side-by-Side */
+  gap: 20px; 
+  padding: 40px 2%; /* Reduced side padding to fit two columns better */
+  justify-content: center;
+}
+
+/* --- 2. The Sales Cards --- */
+.firstSales,
+.secondSales {
+  position: relative;
+  width: 48%; /* Fits two side-by-side on desktop/tablet */
+  height: 480px; /* Balanced height for row view */
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+/* --- 3. Zoom Effect --- */
+.bg-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover; 
+  background-position: center; 
+  transition: transform 1.2s ease;
+  z-index: 1;
+}
+
+.firstSales:hover .bg-image,
+.secondSales:hover .bg-image {
+  transform: scale(1.1);
+}
+
+/* Gradient Overlay */
+.firstSales::before,
+.secondSales::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0) 90%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Image URLs */
+.firstSales .bg-image {
+  background-image: url("./image/28287394-malaio-homem-vestindo-baju-melayu-isolado-em-rosa-fundo-ai-gerado-foto (1).jpg");
+}
+.secondSales .bg-image {
+  background-image: url("./image/1667510542212b4d5f8590e35d26cfabc6947fc54c4df.jpg");
+}
+
+/* --- 4. Content & Buttons --- */
+.content-layer {
+  position: relative;
+  z-index: 3;
+  padding: 40px;
+  color: white;
+  width: 100%;
+}
+
+.content-layer h2 {
+  font-size: 32px; /* Balanced size for 2-column view */
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.btn-danger, .btn-secondary {
+  position: relative;
+  z-index: 4;
+  padding: 10px 30px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  display: inline-block;
+}
+
+.btn-danger { background-color: #ff0000; color: white; }
+.btn-secondary { background-color: #ffff00; color: black; }
+
+.btn-danger:hover, .btn-secondary:hover {
+  background-color: white;
+  color: black;
+  transform: translateY(-3px);
+}
+
+/* --- 5. RESPONSIVE BREAKPOINTS --- */
+
+/* Tablet View: Still 2 columns, but we adjust sizes */
+@media (max-width: 1024px) {
+  .sales {
+    padding: 30px 15px;
+    gap: 15px;
+  }
+  
+  .firstSales, .secondSales {
+    height: 400px;
+  }
+
+  .content-layer h2 {
+    font-size: 24px;
+  }
+}
+
+/* Mobile View: SWITCH TO SINGLE COLUMN */
+@media (max-width: 768px) {
+  .sales {
+    flex-direction: column; /* Stacks vertically only on mobile */
+    padding: 20px;
+    gap: 20px;
+  }
+
+  .firstSales,
+  .secondSales {
+    width: 100%; /* Takes full width on mobile */
+    height: 380px; 
+  }
+
+  .content-layer {
+    padding: 30px;
+    text-align: center; /* Centered style for mobile */
+  }
+
+  /* Change gradient to bottom-to-top for mobile centering */
+  .firstSales::before,
+  .secondSales::before {
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.1) 100%);
+  }
+}
